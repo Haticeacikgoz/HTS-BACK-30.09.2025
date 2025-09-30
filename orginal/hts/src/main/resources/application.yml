@@ -1,0 +1,76 @@
+server:
+  port: 8095
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain
+  tomcat:
+    connection-timeout: 1200s # 20 dakika
+    max-http-post-size: 104857600 # 10MB, ihtiyaca göre artırabilirsiniz
+  max-http-header-size: 8192     # İstek başlığı için maksimum boyut (varsayılan 8KB)
+
+spring:
+  application:
+    name: siberanaliz
+
+  servlet:
+    multipart:
+      max-file-size: 10GB
+      max-request-size: 10GB
+
+
+  mvc:
+    async:
+      request-timeout: 3600000  # 10 dakika (600 saniye)
+
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+      force-request: true
+      force-response: true
+
+  datasource:
+    postgres:
+      driver-class-name: org.postgresql.Driver
+      url: jdbc:postgresql://120.100.217.124:30748/postgres
+      username: siber
+      password: 6xKWGTuvJ0QzxjDsjvk01YzvFmPDlxHWZO0TLoRBHMsAn6XpQ3Kp1pU1QxkY0jGt
+      hikari:
+        minimum-idle: 5               # Minimum bekleyen bağlantı sayısı
+        maximum-pool-size: 15         # Maksimum bağlantı sayısı
+        idle-timeout: 600000          # Boşta bekleyen bağlantıların kapatılma süresi (milisaniye)
+        max-lifetime: 1800000         # Bağlantının maksimum ömrü (milisaniye)
+        connection-timeout: 30000     # Bağlantı alma işlemi zaman aşımı süresi (milisaniye)
+        validation-timeout: 5000     # Bağlantı alma işlemi zaman aşımı süresi (milisaniye)
+        pool-name: HikariPool-Postgres
+
+    hana:
+      driver-class-name: com.sap.db.jdbc.Driver
+      url: jdbc:sap://120.100.216.238:30015
+      username: bazusers
+      password: B20az!2024
+      hikari:
+        minimum-idle: 5
+        maximum-pool-size: 15
+        idle-timeout: 600000
+        max-lifetime: 1800000
+        connection-timeout: 30000
+        validation-timeout: 5000
+        pool-name: HikariPool-Hana
+
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
+#logging:
+#  level:
+#    root: DEBUG # Tüm bileşenlerde hata ayıklama seviyesinde kayıtları görmek için
+#    org.springframework.web: DEBUG
+#    org.hibernate: DEBUG # Hibernate işlemlerinde detaylı loglar görmek için
